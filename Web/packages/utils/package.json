@@ -26,7 +26,8 @@
   },
   "scripts": {
     "build": "npx cross-env NODE_ENV=production npx rollup -c",
-    "dev": "npx rollup -wc"
+    "dev": "npx rollup -wc",
+    "test": "node --test --test-reporter=tap __tests__/deepClone.test.mjs"
   },
   "bugs": {
     "url": "https://github.com/didi/DoraemonKit/issues"
