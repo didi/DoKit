@@ -118,7 +118,18 @@ export const clone = (target, map = new WeakMap()) => {
     const type = getType(target);
     let cloneTarget;
     if (deepTag.includes(type) || Object.prototype.isPrototypeOf(target) || Array.prototype.isPrototypeOf(target)) {
-        cloneTarget = Object.create(target.constructor.prototype);
+        if (type === mapTag) {
+            cloneTarget = new Map();
+        } else if (type === setTag) {
+            cloneTarget = new Set();
+        } else if (type === arrayTag) {
+            cloneTarget = [];
+        } else {
+            cloneTarget = Object.create(target.constructor.prototype);
+        }
+        if (type === mapTag || type === setTag || type === arrayTag) {
+            Object.setPrototypeOf(cloneTarget, Object.getPrototypeOf(target));
+        }
     } else {
         return cloneOtherType(target, type);
     }
@@ -151,11 +162,7 @@ export const clone = (target, map = new WeakMap()) => {
         if (keys) {
             key = value;
         }
-        if(Array.prototype.isPrototypeOf(cloneTarget)){
-            cloneTarget.splice(key,1,clone(target[key], map));
-        }else{
-            cloneTarget[key] = clone(target[key], map);
-        }
+        cloneTarget[key] = clone(target[key], map);
     });
 
     return cloneTarget;
