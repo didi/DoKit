@@ -10,6 +10,7 @@ import android.os.Build;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.Gravity;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -167,6 +168,36 @@ public class MyWebView extends WebView {
             }
         }
         super.loadUrl(url);
+    }
+
+    /**
+     * Evaluates JavaScript in this WebView without requiring a result callback.
+     */
+    public void evaluateJavascript(String script) {
+        evaluateJavascript(script, null);
+    }
+
+    /**
+     * Evaluates JavaScript in this WebView on API 19+, falling back to a
+     * javascript: URL on older devices.
+     */
+    @Override
+    @SuppressLint("NewApi")
+    public void evaluateJavascript(String script, ValueCallback<String> resultCallback) {
+        if (TextUtils.isEmpty(script)) {
+            if (resultCallback != null) {
+                resultCallback.onReceiveValue(null);
+            }
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+            super.evaluateJavascript(script, resultCallback);
+        } else {
+            super.loadUrl(script.startsWith("javascript:") ? script : "javascript:" + script);
+            if (resultCallback != null) {
+                resultCallback.onReceiveValue(null);
+            }
+        }
     }
 
     public Activity getActivity() {
