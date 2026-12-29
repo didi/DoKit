@@ -1,5 +1,6 @@
 package com.didichuxing.doraemonkit.kit.webdoor;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -35,9 +36,11 @@ public class WebDoorDefaultFragment extends BaseFragment {
     }
 
     @Override
+    @SuppressLint("JavascriptInterface")
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         mWebView = findViewById(R.id.webview);
+        WebViewManager.applyJavascriptInterfaces(mWebView);
         if (WebViewManager.INSTANCE.getUrl() != null && !WebViewManager.INSTANCE.getUrl().isEmpty()) {
             mWebView.loadUrl(WebViewManager.INSTANCE.getUrl());
         }

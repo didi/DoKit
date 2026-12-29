@@ -34,6 +34,7 @@ class CommWebViewFragment : BaseFragment() {
             activity?.finish()
         }
         mWebView = findViewById(R.id.webview)
+        WebViewManager.applyJavascriptInterfaces(mWebView)
         WebViewManager.url?.let { url ->
             mWebView.loadUrl(url)
             mWebView.setCallBack { title ->
